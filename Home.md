@@ -133,10 +133,13 @@ Go to "Create launch configuration".
 Choose the earlier created key pair.
 
 Now, go to "Create Auto Scaling Group", select the previously created launcher configuration and go to "Next step", give it a name. Select a subnet, any, I didn't understand their role in all of this. Click in "Configure scaling policies". Let "Keep this group at its initial size" selected and click "Review". Click "Create Auto Scaling group".
-Wait for the instance in this group initialize.
+Wait for the instance in this group initialize and go to CodeDeploy section.
 
-### Codedeploy
+### CodeDeploy
+Now we are going to deploy our application. In order to do that go to the CodeDeploy service and click in "Create application". In the next page, give the application a name and the deployment group too. At the "Environment configuration", in the "Auto Scaling groups" select the auto scaling group we created earlier. In the "Service Role" section you will have to create a role that lets the CodeDeploy service access your instances (AWSCodeDeployRole). Create the role and assign it to the CodeDeploy service and click "Create application".
 
+### Adding a application specification to the project.
+We need know add to our project a specification on how to the deploy our application, to do that we need to create a file called appspec.yml and add some instructions to it.
 
 
 ### Creating the necessary permissions and roles.
