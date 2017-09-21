@@ -1,49 +1,49 @@
 ## aws
-I know, it's a pretty long list of steps, but I assure you, it's gonna good experience.
+I know, it's a pretty long list of steps, but I assure you, it's gonna be good experience.
 
 ## Amazon Web Services The Right Way
 
 ## Conventions
-The convention to name all of your resources at aws will be this:
-> environment.domain.appname.[resource]
+The convention adopted to name all of your resources at aws is this:
+> environment-domain-appname-[resource]
 
 ### Creating the access key to access your ec2 instances
 
 For example:
-> dev.www.nusher
+> dev-www-shiponair
 
 Save your access key in a safe place.
 
 ### Creating the bucket to hold all your project related files.
 
-Go to S3 service and create a new bucket with the same name of your project
+Go to S3 service and create a new bucket with the same name of your project.
 
 For example:
-> nusher
+> shiponair
 
-In the case that the project name is already being used by another user, well, fuck it, name it whatever you want.
+In the case that the project name is already taken by another user, well, fuck it, name it whatever you want.
 
-You need now to define the Resource-based permissions.
+Now, you need to define the Resource-based permissions.
 
 ### Creating the code repository
 You need to have a private or public repository at GitHub or at AWS Codecommit, doesn't matter which one, just create one and push your code to the repository.
 
 ### Configuring the Dockerfile.
-The docker image will be used in the build process. So, for example, if we have an angular we need a image with angular installed in it. Create a docker image with your project build dependencies.
+The docker image will be used in the build process. So, for example, if we have an angular application we need a image with angular installed in it. Create a docker image with your project build dependencies.
 If you don't know how to configure a docker image read this.
 
-We are going to build an angular application so we need angular installed in our builder image. To make stuff ease, if your front end is built with angular just download our angular dockerfile and you will be fine.
+We are going to build an angular application so we need angular installed in our image builder. To make it ease, if your front end is built with angular just download our angular dockerfile and you will be fine.
 
-After the creation of the dockerfile we need to create the image to do this run:
+After you create the dockerfile you need to create the image, to do this run:
 
 > docker run -f (dockerfilename) -t (name:tag) .
 
-The above command tells docker to run the docker file named 'dockerfilename' and the created image will have the 'name' name and the 'tag' tag, if you don't specify the image name it will have the same name the dockerfile used to create the image, and if you don't specify the tag name it will be named as 'latest'. Don't miss the ending dot, it tell docker directory build reference.
+The above command tells docker to run the docker file named 'dockerfilename' and the created image will have the 'name' name and the 'tag' tag, if you don't specify the image name it will have the same name the dockerfile used to create the image, and if you don't specify the tag name it will be named as 'latest'. Don't miss the ending dot, it tells docker the directory's build reference.
 
 After the docker image is created we need to push it to somewhere, we are going to use the EC2 Container Registry, you could use the dockerhub and it will work too.
 
 ### Creating a docker repository
-Go to the EC2 Container Service and find the Repositories section. There go to 'Create repository', create your repository name and go to 'Next step'.
+Go to the EC2 Container Service and find the Repositories section. Once there, go to 'Create repository', give your repository a name and go to 'Next step'.
 
 Ok, now we need to push our image to the repository we just created. To do that we need the aws cli installed in our machine, if you don't have it, just read this [link]. If you already have it lets authenticate our cli with the registry we created. To do that run:
 
@@ -71,7 +71,7 @@ Now, lets push it!
 
 ### Adding a build specification to our project.
 The Amazon CodeBuild service needs to know how to build our project, right?!
-So add to the root of your project a file called buildspec.yml. This file will contain the build specification.
+So add to the root of your project add a file called buildspec.yml. This file will contain the build specification.
 If you are going to build an angular app use our buildspec.yml, download and save it to your project root directory.
 Add, commit and push it to your SCV (CodeCommit or GitHub) and everything will be fine.
 http://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html#build-spec-ref-syntax
@@ -86,13 +86,13 @@ http://docs.aws.amazon.com/IAM/latest/UserGuide/access_permissions.html#TypesPer
 We need to add this policy to the role created by the CodeBuild: AmazonEC2ContainerRegistryReadOnly
 We need to set the permissions to our ContainerRegistry for our CodeBuild to access the repository. This is done by going to our registry and setting it accessible to the CodeBuild Service role.
 
-Now, from the "Build projects" page select your build and click on "Start build". In "Source version" you need to put the commit id, to do that, go to your SCV and find it. It is something like this "b6a9c82860067afeca4907bac9d7db59b344eddf". As soon as you find it, paste it in the "Source version" input and hit "Start build". Now, wait till the build is read.
+Now, from the "Build projects" page select your build and click on "Start build". In "Source version" you need to put the commit id, to do that, go to your SCV and find it. It is something like this "b6a9c82860067afeca4907bac9d7db59b344eddf". As soon as you find it, paste it in the "Source version" input and hit "Start build". Now, wait till the build is done.
 
-After that you can alredy see your build file in the s3 bucket.
+After that you can already see your build file in the s3 bucket.
 
 ### Creting a AMI (Amazon Machine Image)
 We need to deploy what we just built, so lets create an image for that. This image is will be used by the auto scaling group that we will create later.
-So, to start with, lets create an intance. Choose the Ubuntu Server 16.04 AMI, select t2.micro and go in "Review and Launch", click "Launch".
+So, to start with, lets create an instance. Choose the Ubuntu Server 16.04 AMI, select t2.micro and go in "Review and Launch", click "Launch".
 In the "Key pair" pop up select the key pair we created earlier and go to "Launch stances". Wait the instance "Status Check" be "2/2 ...".
 
 After that we are going to install all our project programs dependencies, just like we did with the docker image (unfortunately we cannot we the docker image we just created). To do that we need to log in the instance we just created. To do that do the following.

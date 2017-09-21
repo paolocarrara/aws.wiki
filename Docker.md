@@ -32,3 +32,13 @@ This instruction is used to run a command after all the RUN instructions have be
 > CMD ["echo", "Shit is done!"]
 
 Docker, by default, runs /bin/bash as I'm aware of.
+
+## Building a docker file image
+
+If your dockerfile image has the name 'dockerfile':
+
+> docker build -t your-tag .
+
+If your dockerfile image has another name:
+
+docker build -f your-dockerfile-name -t your-tag .
